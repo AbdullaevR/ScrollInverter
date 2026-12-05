@@ -19,6 +19,8 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
             startActivity(intent)
         }
+    }
+
     override fun onResume() {
         super.onResume()
         checkServiceStatus()
@@ -43,3 +45,4 @@ class MainActivity : AppCompatActivity() {
         val enabledServices = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
         return enabledServices?.contains(componentName.flattenToString()) == true
     }
+}
